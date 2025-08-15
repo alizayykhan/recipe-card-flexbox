@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recipe Card Using Flexbox</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .recipe-card {
+    display: flex;
+    flex-direction: column;
+    max-width: 350px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .recipe-card:hover {
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  }
+
+  .recipe-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .recipe-content {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 2rem;
+    gap: 1rem;
+  }
+
+  .recipe-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .recipe-description {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.4;
+  }
+
+  .ingredients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ingredient {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .btn {
+    align-self: flex-start;
+    padding: 10px 25px;
+    background-color: #0d6efd;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .btn:hover {
+    background-color: #084cd0;
+  }
+</style>
+</head>
+<body>
+
+  <article class="recipe-card" aria-label="Recipe card for Chocolate Chip Cookies">
+    <img
+      class="recipe-image"
+      src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=400&q=80"
+      alt="Delicious chocolate chip cookies stacked on a plate"
+    />
+    <div class="recipe-content">
+      <h2 class="recipe-title">Chocolate Chip Cookies</h2>
+      <p class="recipe-description">
+        Crispy on the edges and chewy in the center, these classic chocolate chip cookies are a crowd favorite.
+      </p>
+      <div class="ingredients-list" aria-label="Ingredients list">
+        <span class="ingredient">Flour</span>
+        <span class="ingredient">Sugar</span>
+        <span class="ingredient">Brown Sugar</span>
+        <span class="ingredient">Butter</span>
+        <span class="ingredient">Eggs</span>
+        <span class="ingredient">Chocolate Chips</span>
+        <span class="ingredient">Vanilla Extract</span>
+        <span class="ingredient">Baking Soda</span>
+        <span class="ingredient">Salt</span>
+      </div>
+      <button class="btn" type="button">View Recipe</button>
+    </div>
+  </article>
+
+</body>
+</html>
